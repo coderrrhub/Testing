@@ -1,0 +1,31 @@
+// Online Java Compiler
+// Use this editor to write, compile and run your Java code online
+import java.util.*;
+class Main {
+    public static void main(String[] args) {
+        int[] arr = {2,7,11,15,4}; // [2,4,7,11,15]
+        int target = 22;
+        System.out.println(twoSum(arr, target));
+    }
+    
+    public static boolean twoSum(int[] nums, int target) {
+        Arrays.sort(nums);
+        for(int first = 0; first < nums.length - 2;first++) {
+            int start = first + 1;
+        int end = nums.length-1;
+        while(start <= end) {
+            int sum = nums[start] + nums[end] +nums[first];
+            if(sum  == target) {
+                return true;
+            } else if(sum > target) {
+                end--;
+            } else {
+                start++;
+            }
+        }
+
+        }
+        
+        return false;
+    }
+}
